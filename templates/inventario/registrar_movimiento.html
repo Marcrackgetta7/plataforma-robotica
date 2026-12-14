@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+
+{% block title %}Registrar Movimiento Múltiple{% endblock %}
+{% block header_title %}Registrar Movimiento de Inventario{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags }}{% endif %} alert-dismissible shadow-sm">
+                    <button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>
+                    <h5><i class="icon fas fa-{% if message.tags == 'error' %}ban{% else %}check{% endif %}"></i> Aviso!</h5>
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <div class="card card-primary shadow-sm border-primary">
+            <div class="card-header">
+                <h3 class="card-title"><i class="fas fa-boxes mr-1"></i> Añadir Registro de Movimiento</h3>
+            </div>
+            
+            <form method="post" id="form-movimientos">
+                {% csrf_token %}
+                
+                <div class="card-body border-bottom bg-light">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label>Tipo de Movimiento</label>
+                            <select name="tipo_movimiento" class="form-control" required>
+                                <option value="Salida">Salida (Préstamo / Uso / Desecho)</option>
+                                <option value="Entrada">Entrada (Devolución / Compra)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-8">
+                            <label>Motivo / Observación General</label>
+                            <input type="text" name="motivo" class="form-control" placeholder="Ej. Proyecto Brazo Robótico, Donación, etc.">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-body" id="contenedor-filas">
+                    <h5 class="mb-3 text-secondary">Componentes Involucrados</h5>
+                    
+                    <div class="row fila-movimiento align-items-end mb-3 pb-3 border-bottom">
+                        <div class="col-md-7">
+                            <label>Componente</label>
+                            <select name="componente_id" class="form-control" required>
+                                <option value="">-- Seleccionar Componente --</option>
+                                {% for comp in componentes %}
+                                    <option value="{{ comp.id }}">{{ comp.nombre }} (Stock actual: {{ comp.cantidad }})</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label>Cantidad</label>
+                            <input type="number" name="cantidad" class="form-control" min="1" value="1" required>
+                        </div>
+                        <div class="col-md-2 text-center">
+                            <button type="button" class="btn btn-danger btn-eliminar-fila btn-block" style="display: none;" title="Eliminar fila">
+                                <i class="fas fa-trash"></i> Quitar
+                            </button>
+                        </div>
+                    </div>
+                    
+                </div>
+
+                <div class="card-footer bg-white d-flex justify-content-between align-items-center">
+                    <button type="button" class="btn btn-info font-weight-bold" id="btn-agregar-fila">
+                        <i class="fas fa-plus mr-1"></i> Añadir otro componente
+                    </button>
+                    <div>
+                        <a href="{% url 'lista_componentes' %}" class="btn btn-default mr-3">Cancelar</a>
+                        <button type="submit" class="btn btn-success font-weight-bold shadow-sm">
+                            <i class="fas fa-save mr-1"></i> Guardar Movimiento
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const contenedor = document.getElementById('contenedor-filas');
+    const btnAgregar = document.getElementById('btn-agregar-fila');
+
+    function actualizarBotonesEliminar() {
+        const filas = contenedor.querySelectorAll('.fila-movimiento');
+        filas.forEach((fila) => {
+            const btnEliminar = fila.querySelector('.btn-eliminar-fila');
+            btnEliminar.style.display = filas.length > 1 ? 'inline-block' : 'none';
+        });
+    }
+
+    btnAgregar.addEventListener('click', function () {
+        const primeraFila = contenedor.querySelector('.fila-movimiento');
+        const nuevaFila = primeraFila.cloneNode(true);
+
+        // Limpiar los valores al agregar nueva fila
+        nuevaFila.querySelector('select[name="componente_id"]').value = '';
+        nuevaFila.querySelector('input[name="cantidad"]').value = '1';
+
+        contenedor.appendChild(nuevaFila);
+        actualizarBotonesEliminar();
+    });
+
+    contenedor.addEventListener('click', function (e) {
+        const btnEliminar = e.target.closest('.btn-eliminar-fila');
+        if (btnEliminar) {
+            btnEliminar.closest('.fila-movimiento').remove();
+            actualizarBotonesEliminar();
+        }
+    });
+
+    actualizarBotonesEliminar();
+});
+</script>
+{% endblock %}

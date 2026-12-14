@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card card-outline card-primary p-4">
+    <h2>Política de Privacidad</h2>
+
+    <p><strong>Última actualización:</strong> {{ last_updated|default:"Abril 2026" }}</p>
+
+    <p>
+        Esta Política explica cómo <strong>{{ club_name|default:"Club de Robótica ANAI" }}</strong>
+        recopila, usa, almacena, protege y, cuando corresponda, comparte datos personales dentro de esta plataforma.
+    </p>
+
+    <h4>1. Responsable del tratamiento</h4>
+    <p>
+        El responsable del tratamiento de los datos personales es
+        <strong>{{ responsible_name|default:"Club de Robótica ANAI" }}</strong>,
+        con contacto en <strong>{{ contact_email|default:"[correo del Club]" }}</strong>.
+    </p>
+
+    <h4>2. Datos que podemos recopilar</h4>
+    <p>
+        Según el uso de la plataforma, podrán recopilarse datos como nombre, apellido, correo electrónico,
+        código estudiantil, cargo, usuario, historial de acceso, registros de actividad, observaciones internas
+        y otros datos estrictamente necesarios para la operación del sistema.
+    </p>
+
+    <h4>3. Finalidades del tratamiento</h4>
+    <p>
+        Los datos se tratarán para identificación de usuarios, control de inventario, registro de préstamos,
+        seguimiento de actividades, administración de accesos, trazabilidad de operaciones, soporte técnico,
+        elaboración de reportes internos y cumplimiento de funciones institucionales del Club.
+    </p>
+
+    <h4>4. Base de legitimación</h4>
+    <p>
+        El tratamiento de datos se realizará, según corresponda, con base en el consentimiento informado del titular,
+        en la relación institucional o administrativa aplicable, en el cumplimiento de obligaciones legales y
+        en otras bases permitidas por la normativa vigente.
+    </p>
+
+    <h4>5. Conservación de la información</h4>
+    <p>
+        Los datos se conservarán únicamente durante el tiempo necesario para cumplir las finalidades informadas,
+        atender responsabilidades administrativas o legales y mantener la trazabilidad histórica del sistema.
+        Luego podrán ser eliminados, anonimizados o bloqueados, según corresponda.
+    </p>
+
+    <h4>6. Compartición de datos</h4>
+    <p>
+        El Club no venderá datos personales.
+        Los datos solo podrán compartirse cuando sea necesario para la operación interna, por requerimiento de autoridad competente,
+        por obligación legal o con proveedores tecnológicos que actúen bajo instrucciones del Club y con deber de confidencialidad.
+    </p>
+
+    <h4>7. Seguridad de la información</h4>
+    <p>
+        El Club aplicará medidas razonables de seguridad técnicas y organizativas para proteger la información frente a
+        accesos no autorizados, pérdida, alteración, divulgación o destrucción.
+    </p>
+
+    <h4>8. Derechos del titular</h4>
+    <p>
+        El titular puede solicitar acceso, rectificación, actualización, eliminación, oposición, limitación del tratamiento
+        o revocatoria del consentimiento, cuando corresponda conforme a la normativa aplicable.
+    </p>
+
+    <h4>9. Datos de menores de edad</h4>
+    <p>
+        Si la plataforma trata datos de niñas, niños o adolescentes, el Club adoptará medidas reforzadas de protección
+        y solicitará la autorización del representante legal o el consentimiento que corresponda según la normativa aplicable.
+    </p>
+
+    <h4>10. Cambios en esta política</h4>
+    <p>
+        El Club podrá actualizar esta Política en cualquier momento.
+        La versión vigente será la publicada en esta plataforma.
+    </p>
+
+    <h4>11. Aceptación</h4>
+    <p>
+        El uso de la plataforma implica la aceptación de esta Política en los casos en que el sistema requiera dicho consentimiento.
+    </p>
+
+    <a href="javascript:history.back()" class="btn btn-secondary">Regresar</a>
+</div>
+{% endblock %}

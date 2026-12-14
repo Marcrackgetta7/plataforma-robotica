@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ actividad.titulo }}{% endblock %}
+{% block header_title %}Detalles de la Actividad{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card card-primary card-outline">
+            {% if actividad.imagen %}
+                <img src="{{ actividad.imagen.url }}" class="card-img-top" style="max-height: 400px; object-fit: cover;" alt="{{ actividad.titulo }}">
+            {% endif %}
+            <div class="card-body">
+                <h2 class="mb-4">{{ actividad.titulo }}</h2>
+                
+                <div class="row mb-4">
+                    <div class="col-sm-4 mb-2">
+                        <div class="text-muted">Fecha</div>
+                        <strong><i class="far fa-calendar-alt text-primary"></i> {{ actividad.fecha|date:"l, d \d\e F \d\e Y" }}</strong>
+                    </div>
+                    <div class="col-sm-4 mb-2">
+                        <div class="text-muted">Hora</div>
+                        <strong><i class="far fa-clock text-info"></i> {{ actividad.hora }}</strong>
+                    </div>
+                    <div class="col-sm-4 mb-2">
+                        <div class="text-muted">Lugar</div>
+                        <strong><i class="fas fa-map-marker-alt text-danger"></i> {{ actividad.lugar }}</strong>
+                    </div>
+                </div>
+
+                <hr>
+                
+                <h5 class="mt-4 mb-3">Descripción / Aspectos a tener en cuenta</h5>
+                <p class="text-justify" style="font-size: 1.1rem; line-height: 1.6;">
+                    {{ actividad.descripcion|default:"No hay detalles adicionales para esta actividad."|linebreaksbr }}
+                </p>
+
+            </div>
+            <div class="card-footer">
+                <a href="javascript:history.back()" class="btn btn-default"><i class="fas fa-arrow-left"></i> Volver al Cronograma</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

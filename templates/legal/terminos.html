@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card card-outline card-primary p-4">
+    <h2>Términos y Condiciones de Uso</h2>
+
+    <p><strong>Última actualización:</strong> {{ last_updated|default:"Abril 2026" }}</p>
+
+    <p>
+        La presente plataforma digital forma parte del entorno de apoyo del
+        <strong>{{ club_name|default:"Club de Robótica ANAI" }}</strong>,
+        y se utiliza con fines internos, académicos, administrativos, organizativos y formativos,
+        en coherencia con los principios institucionales de la Academia Naval Almirante Illingworth.
+    </p>
+
+    <h4>1. Aceptación de los términos</h4>
+    <p>
+        Al acceder, registrarse o utilizar esta plataforma, el usuario declara que ha leído, entendido y aceptado
+        íntegramente estos Términos y Condiciones, junto con la Política de Privacidad y las disposiciones sobre
+        Derechos y Responsabilidades de Usuarios y Administradores contenidas en este documento.
+    </p>
+
+    <h4>2. Uso autorizado de la plataforma</h4>
+    <p>
+        La plataforma solo podrá utilizarse para las finalidades expresamente autorizadas por el Club,
+        tales como control interno, inventario, registro de actividades, seguimiento de préstamos, administración de usuarios,
+        soporte operativo y demás funciones relacionadas con la gestión del Club.
+    </p>
+
+    <h4>3. Derechos de los usuarios</h4>
+    <p>
+        Los usuarios tienen derecho a acceder a la plataforma conforme al perfil y permisos asignados;
+        a que sus datos se traten únicamente para las finalidades informadas;
+        a solicitar rectificación o actualización de información inexacta;
+        a recibir un trato respetuoso; y a presentar consultas o reclamos sobre el uso del sistema o el tratamiento de sus datos.
+    </p>
+
+    <h4>4. Deberes de los usuarios</h4>
+    <p>
+        Los usuarios deberán actuar con honestidad, disciplina, respeto y responsabilidad;
+        proporcionar información veraz y actualizada;
+        proteger sus credenciales de acceso;
+        utilizar la plataforma solo para fines autorizados;
+        cuidar los bienes, materiales, componentes y equipos del Club;
+        y reportar cualquier incidente, error o acceso indebido que detecten.
+    </p>
+
+    <h4>5. Derechos de los administradores</h4>
+    <p>
+        Los administradores tienen derecho a contar con los permisos necesarios para cumplir sus funciones;
+        a disponer de herramientas de gestión, seguimiento y control interno;
+        y a que sus acciones dentro del sistema queden registradas para fines de auditoría, seguridad y trazabilidad.
+    </p>
+
+    <h4>6. Responsabilidades de los administradores</h4>
+    <p>
+        Los administradores deberán actuar con prudencia, confidencialidad y responsabilidad;
+        limitar el acceso a la información estrictamente necesaria;
+        no divulgar datos personales ni información interna sin autorización;
+        no alterar, ocultar o eliminar registros de forma indebida;
+        no utilizar su acceso para fines personales;
+        y respetar el Código de Convivencia de la institución y las normas internas del Club.
+    </p>
+
+    <h4>7. Limitación de privilegios</h4>
+    <p>
+        Ningún usuario, incluido un administrador, podrá usar su acceso para fines ajenos a la gestión autorizada.
+        Los permisos podrán ser restringidos, modificados o revocados por razones de seguridad, incumplimiento o necesidad operativa.
+    </p>
+
+    <h4>8. Bienes, equipos y recursos</h4>
+    <p>
+        Los materiales, componentes, herramientas, equipos e inventario gestionados por el Club deberán ser tratados con
+        cuidado y responsabilidad. Cualquier daño, pérdida, uso indebido o manipulación no autorizada podrá generar medidas
+        internas, restricciones de acceso o las acciones que correspondan conforme a las normas del Club y de la institución.
+    </p>
+
+    <h4>9. Exactitud de la información</h4>
+    <p>
+        El usuario se obliga a mantener actualizada la información proporcionada. El Club podrá corregir, suspender o eliminar
+        datos erróneos, incompletos, duplicados o inconsistentes cuando exista justificación operativa, institucional o legal.
+    </p>
+
+    <h4>10. Disponibilidad del servicio</h4>
+    <p>
+        El Club procurará mantener la plataforma disponible, pero no garantiza funcionamiento ininterrumpido.
+        Podrán presentarse interrupciones por mantenimiento, actualización, fallas técnicas, causas externas o fuerza mayor.
+    </p>
+
+    <h4>11. Responsabilidad limitada</h4>
+    <p>
+        En la medida permitida por la ley, el Club no será responsable por daños derivados del uso indebido de la cuenta,
+        de la divulgación de credenciales, del ingreso de datos falsos, de acciones no autorizadas del usuario,
+        ni de eventos fuera de su control razonable. Esta disposición no excluye responsabilidades que la ley prohíba excluir.
+    </p>
+
+    <h4>12. Incumplimiento</h4>
+    <p>
+        El incumplimiento de estas condiciones podrá generar suspensión temporal o definitiva del acceso,
+        medidas internas del Club y las demás acciones que resulten aplicables.
+    </p>
+
+    <h4>13. Modificaciones</h4>
+    <p>
+        El Club podrá actualizar estos Términos y Condiciones en cualquier momento.
+        La versión vigente será la publicada en esta plataforma.
+    </p>
+
+    <h4>14. Ley aplicable</h4>
+    <p>
+        Este documento se interpretará conforme a la legislación ecuatoriana y a las normas internas aplicables del Club
+        y de la institución educativa.
+    </p>
+
+    <h4>15. Contacto</h4>
+    <p>
+        Para consultas, reclamos o notificaciones relacionadas con estos Términos y Condiciones:
+        <strong>{{ contact_email|default:"[correo del Club]" }}</strong>
+    </p>
+
+    <h4>16. Aceptación final</h4>
+    <p>
+        El acceso o uso de la plataforma implica la aceptación de este documento en su totalidad,
+        en los casos en que el sistema requiera dicho consentimiento.
+    </p>
+
+    <a href="javascript:history.back()" class="btn btn-secondary">Regresar</a>
+</div>
+{% endblock %}

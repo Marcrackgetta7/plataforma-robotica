@@ -1,0 +1,118 @@
+====================================================================
+INSTRUCCIONES Y GUÍA - CLUB DE ROBÓTICA ANAI
+====================================================================
+¡Bienvenido/a 
+Este archivo contiene todas las instrucciones necesarias para descargar, 
+modificar y subir cambios al sistema de forma segura.
+
+--------------------------------------------------------------------
+1. DESCARGAR Y PREPARAR EL ENTORNO
+--------------------------------------------------------------------
+Si es la primera vez que vas a trabajar en el proyecto, sigue estos pasos para tener todo listo:
+
+1. Descarga el repositorio desde github
+
+2. Abre la terminal en tu editor de codigo y crea un entorno virtual aislado (Para no mezclar librerías):
+   python -m venv venv
+
+3. Activa el entorno virtual:
+   - En Windows: venv\Scripts\activate
+   - En Mac/Linux: source venv/bin/activate
+
+4. Instala las dependencias del proyecto:
+   pip install -r requirements.txt
+
+5. Corre el servidor de pruebas local:
+   python manage.py runserver
+
+
+--------------------------------------------------------------------
+2. FLUJO DE TRABAJO EN GIT (CÓMO SUBIR CAMBIOS AL CÓDIGO)
+--------------------------------------------------------------------
+Una vez que hayas modificado archivos, debes 
+enviarlos a GitHub. Render detectará esto y actualizará la página web.
+
+Usa estos comandos SIEMPRE en este orden:
+
+1. Preparar los archivos:
+   git add .
+   (Esto le dice a Git: "Quiero incluir TODOS los archivos que modifiqué")
+
+2. Crear un punto de guardado (Commit):
+   git commit -m "Aquí describe brevemente qué cambiaste"
+   (Esto toma una 'fotografía' de tus cambios con un mensaje explicativo)
+
+3. Subir a la nube:
+   git push origin main
+   (Esto envía la fotografía a GitHub. ¡Tu página se actualizará pronto!)
+
+
+--------------------------------------------------------------------
+3. BASE DE DATOS Y MIGRACIONES
+--------------------------------------------------------------------
+Si hiciste cambios en los archivos `models.py` (es decir, creaste o 
+modificaste tablas de la base de datos), debes decírselo al sistema.
+
+1. Crear las instrucciones de migración:
+   python manage.py makemigrations
+   (Esto crea un archivo que anota los cambios que hiciste en los modelos).
+
+2. Aplicar los cambios:
+   python manage.py migrate
+   (Esto viaja a la base de datos y crea/modifica las tablas reales).
+
+
+--------------------------------------------------------------------
+4. EL TRUCO DEL "CONTROL REMOTO" (BASE DE DATOS NEON.TECH)
+--------------------------------------------------------------------
+Como nuestra base de datos de producción está alojada en Neon.tech 
+y Render no permite usar la consola gratis, a veces necesitamos 
+conectar nuestra computadora local directamente a la base de datos 
+en la nube (ej. para hacer migraciones o cargar archivos CSV masivos).
+
+PASO A PASO PARA CONECTARSE A PRODUCCIÓN:
+
+1. Abre el archivo `settings.py`.
+2. Busca la sección DATABASES y ponle el símbolo `#` a todo el 
+   bloque original para "apagarlo" temporalmente.
+3. Deberia quedarte asi:
+# if os.getenv('DATABASE_URL'):
+#     DATABASES = {
+#         'default': dj_database_url.config(
+#             default=os.getenv('DATABASE_URL'),
+#             conn_max_age=600,
+#             conn_health_checks=True,
+#         )
+#     }
+# else:
+#     DATABASES = {
+#         'default': {
+#             'ENGINE': 'django.db.backends.postgresql',
+#             'NAME': os.getenv('DB_NAME'),
+#             'USER': os.getenv('DB_USER'),
+#             'PASSWORD': os.getenv('DB_PASSWORD'),
+#             'HOST': os.getenv('DB_HOST'),
+#             'PORT': os.getenv('DB_PORT'),
+#         }
+#     }
+
+# --- CONFIGURACIÓN TEMPORAL PARA CONTROL REMOTO DE NEON ---
+DATABASES = {
+    'default': dj_database_url.parse(os.getenv('DATABASE_URL'))
+}
+
+4. Ahora, cualquier comando que ejecutes en tu terminal afectará 
+   a la nube y no a tu computadora. Ejemplos de uso:
+   - python manage.py migrate
+   - python manage.py createsuperuser
+   - python manage.py shell (Para inyectar CSVs)
+   - python manage.py importar_inventario inventario.csv (Para subir a la bd)
+
+⚠️ ¡ADVERTENCIA CRÍTICA! ⚠️
+NUNCA hagas `git add .` ni `git commit` mientras la URL de Neon 
+esté pegada en tu settings.py. Es un fallo de seguridad grave.
+Una vez que termines de usar el "Control Remoto":
+1. BORRA la configuración temporal de Neon.
+2. Quítale los `#` a tu configuración original (os.getenv).
+3. Guarda el archivo.
+====================================================================

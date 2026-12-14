@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}Cronograma{% endblock %}
+{% block header_title %}Cronograma de Actividades{% endblock %}
+
+{% block content %}
+
+{% if request.user.rol == 'Admin' %}
+<div class="row mb-4">
+    <div class="col-12 text-right">
+        <a href="{% url 'crear_actividad' %}" class="btn btn-warning shadow-sm font-weight-bold">
+            <i class="fas fa-plus mr-1"></i> Nueva Actividad
+        </a>
+    </div>
+</div>
+{% endif %}
+
+<div class="row">
+    {% for item in actividades %}
+    <div class="col-md-4 col-sm-6 mb-4">
+        <a href="{% url 'detalle_actividad' item.pk %}" class="text-dark" style="text-decoration: none;">
+            <div class="card h-100 shadow-sm border-0 class-hover-effect">
+                {% if item.imagen %}
+                    <img src="{{ item.imagen.url }}" class="card-img-top" style="height: 200px; object-fit: cover;" alt="{{ item.titulo }}">
+                {% else %}
+                    <div class="bg-secondary d-flex align-items-center justify-content-center text-white card-img-top" style="height: 200px;">
+                        <i class="fas fa-robot fa-4x"></i>
+                    </div>
+                {% endif %}
+                
+                <div class="card-body">
+                    <h5 class="card-title font-weight-bold mb-2">{{ item.titulo }}</h5>
+                    <p class="card-text text-muted mb-1"><i class="far fa-calendar-alt text-primary mr-1"></i> {{ item.fecha|date:"d M Y" }}</p>
+                    <p class="card-text text-muted"><i class="far fa-clock text-info mr-1"></i> {{ item.hora }}</p>
+                </div>
+            </div>
+        </a>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center text-muted py-5">
+        <i class="fas fa-calendar-times fa-3x mb-3 opacity-50"></i>
+        <h4>No hay actividades programadas por el momento.</h4>
+    </div>
+    {% endfor %}
+</div>
+
+<style>
+    /* Efecto de elevación de las tarjetas (Se adapta perfecto al tema Cyber) */
+    .class-hover-effect:hover {
+        transform: translateY(-5px);
+        transition: all 0.3s ease;
+        box-shadow: 0 .5rem 1rem rgba(0, 243, 255, 0.2) !important; /* Toque Cyber-Bot al hover */
+        border: 1px solid #00f3ff !important;
+    }
+</style>
+{% endblock %}

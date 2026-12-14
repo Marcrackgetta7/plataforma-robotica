@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+
+{% block title %}Portal{% endblock %}
+{% block header_title %}Club de Robótica ANAI{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+
+    {% if not request.user.is_authenticated %}
+    <div class="alert alert-info alert-dismissible fade show mt-3 shadow-sm" role="alert">
+        <div class="d-flex justify-content-between align-items-center pr-3">
+            <div>
+                <i class="fas fa-info-circle fa-lg mr-2"></i> 
+                <strong>¿Eres miembro del Club de Robótica?</strong> Si quieres acceder al sistema interno, inicia sesión.
+            </div>
+            <a href="{% url 'login' %}" class="btn btn-primary text-white font-weight-bold shadow-sm mr-4">
+                <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+            </a>
+        </div>
+        <button type="button" class="close text-white" data-dismiss="alert" aria-label="Close" style="opacity: 0.8; text-shadow: none;">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+    {% endif %}
+
+    <div class="row">
+        <div class="col-12">
+            <div class="callout callout-info position-relative shadow-sm">
+                {% if request.user.rol == 'Admin' %}
+                    <a href="{% url 'editar_portal' %}" class="btn btn-sm btn-tool float-right" title="Editar Bienvenida e Historia">
+                        <i class="fas fa-edit text-primary fa-lg"></i>
+                    </a>
+                {% endif %}
+                <h5>¡Hola, {{ request.user.first_name|default:"Bienvenido/a" }}!</h5>
+                <p class="mb-0 text-justify">{{ configuracion.bienvenida|linebreaksbr }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-3 mb-5 pb-3">
+        <div class="col-md-7">
+            <div class="card card-primary card-outline h-100 shadow-sm">
+                <div class="card-header">
+                    <h3 class="card-title font-weight-bold"><i class="fas fa-book-open text-primary mr-2"></i> Nuestra Historia</h3>
+                </div>
+                <div class="card-body text-justify position-relative">
+                    <div id="caja-historia" style="max-height: 250px; overflow: hidden; position: relative;">
+                        <div class="text-muted" style="line-height: 1.6; font-size: 1.05rem;">
+                            {{ configuracion.historia|safe }}
+                        </div>
+                        <div id="sombra-historia" style="position: absolute; bottom: 0; left: 0; right: 0; height: 60px; background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,1));"></div>
+                    </div>
+                    <div class="text-center mt-2">
+                        <button id="btn-leer-mas" class="btn btn-light btn-sm rounded-pill font-weight-bold text-primary shadow-sm px-3" style="display: none;">
+                            Leer más <i class="fas fa-chevron-down ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-5">
+            <div class="card card-warning card-outline h-100 shadow-sm">
+                <div class="card-header">
+                    <h3 class="card-title font-weight-bold"><i class="fas fa-trophy text-warning mr-2"></i> Nuestros Logros</h3>
+                    {% if request.user.rol == 'Admin' %}
+                        <div class="card-tools">
+                            <a href="{% url 'crear_logro' %}" class="btn btn-sm btn-success font-weight-bold">
+                                <i class="fas fa-plus"></i> Añadir Logro
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="card-body bg-light" style="max-height: 600px; overflow-y: auto;">
+                    {% if logros %}
+                        <ul style="list-style-type: square; padding-left: 20px; margin-top: 10px;">
+                            {% for logro in logros %}
+                                <li class="logro-item" style="margin-bottom: 8px; font-size: 1.1rem;">
+                                    <span class="text-muted" style="font-size: 0.85rem;">{{ logro.fecha_creacion|date:"d M Y" }} - </span>
+                                    <a href="{% url 'detalle_logro' logro.pk %}" style="color: #0645ad; text-decoration: none;" onmouseover="this.style.textDecoration='underline';" onmouseout="this.style.textDecoration='none';">
+                                        {{ logro.titulo }}
+                                    </a>
+                                </li>
+                            {% endfor %}
+                        </ul>
+
+                        {% if logros|length > 8 %}
+                        <div class="text-center mt-3">
+                            <button id="btn-ver-mas-logros" class="btn btn-light btn-sm rounded-pill font-weight-bold text-primary shadow-sm px-3">
+                                Ver más <i class="fas fa-chevron-down ml-1"></i>
+                            </button>
+                        </div>
+                        {% endif %}
+
+                    {% else %}
+                        <div class="text-center text-muted mt-4">
+                            <i class="fas fa-medal fa-3x mb-2 text-light"></i>
+                            <p>El legado de nuestros logros está por nacer.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // ==========================================
+        // 1. LÓGICA DE NUESTRA HISTORIA
+        // ==========================================
+        var cajaHistoria = document.getElementById("caja-historia");
+        var sombra = document.getElementById("sombra-historia");
+        var btnLeerMas = document.getElementById("btn-leer-mas");
+
+        if (cajaHistoria && cajaHistoria.scrollHeight > 250) {
+            btnLeerMas.style.display = "inline-block";
+        } else if (sombra) {
+            sombra.style.display = "none";
+        }
+
+        if (btnLeerMas) {
+            btnLeerMas.addEventListener("click", function() {
+                if (cajaHistoria.style.maxHeight === "250px") {
+                    cajaHistoria.style.maxHeight = "none";
+                    sombra.style.display = "none";
+                    btnLeerMas.innerHTML = 'Leer menos <i class="fas fa-chevron-up ml-1"></i>';
+                } else {
+                    cajaHistoria.style.maxHeight = "250px";
+                    sombra.style.display = "block";
+                    btnLeerMas.innerHTML = 'Leer más <i class="fas fa-chevron-down ml-1"></i>';
+                }
+            });
+        }
+
+        // ==========================================
+        // 2. LÓGICA DE NUESTROS LOGROS (VER MÁS)
+        // ==========================================
+        var btnVerMasLogros = document.getElementById("btn-ver-mas-logros");
+        var itemsLogros = document.querySelectorAll(".logro-item");
+
+        // Si hay más de 5 logros, la lógica entra en acción
+        if (itemsLogros.length > 8) {
+            // Paso A: Ocultar visualmente los logros extra al cargar la página
+            for (var i = 7; i < itemsLogros.length; i++) {
+                itemsLogros[i].style.display = "none";
+            }
+
+            // Paso B: Activar el comportamiento del botón
+            if (btnVerMasLogros) {
+                btnVerMasLogros.addEventListener("click", function() {
+                    // El elemento 5 en programación es el 6to en pantalla
+                    var estanOcultos = itemsLogros[5].style.display === "none";
+
+                    if (estanOcultos) {
+                        // Expandir
+                        for (var i = 5; i < itemsLogros.length; i++) {
+                            itemsLogros[i].style.display = "list-item";
+                        }
+                        btnVerMasLogros.innerHTML = 'Ver menos <i class="fas fa-chevron-up ml-1"></i>';
+                    } else {
+                        // Colapsar
+                        for (var i = 5; i < itemsLogros.length; i++) {
+                            itemsLogros[i].style.display = "none";
+                        }
+                        btnVerMasLogros.innerHTML = 'Ver más <i class="fas fa-chevron-down ml-1"></i>';
+                    }
+                });
+            }
+        }
+    });
+</script>
+{% endblock %}

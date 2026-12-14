@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Club de Robótica | {% block title %}Inicio{% endblock %}</title>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#007bff">
+    <link rel="apple-touch-icon" href="/static/icons/icono-192-192.png">
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
+
+    <style>
+        /* =========================================
+           REGLA MAESTRA PARA TEXTOS DEL EDITOR (Summernote)
+           ========================================= */
+        /* Esto fuerza a que todo el texto de la historia y los logros sea claro en los modos oscuros,
+           ignorando si el editor Word le puso color negro por defecto */
+        body.tema-cyber .card-body,
+        body.tema-cyber .card-body p, 
+        body.tema-cyber .card-body span, 
+        body.tema-cyber .card-body div, 
+        body.tema-cyber .texto-logro *,
+        body.tema-cyber .text-muted {
+            color: #e0eaff !important;
+        }
+        
+        body.dark-mode .card-body,
+        body.dark-mode .card-body p, 
+        body.dark-mode .card-body span, 
+        body.dark-mode .card-body div, 
+        body.dark-mode .texto-logro *,
+        body.dark-mode .text-muted {
+            color: #e5e5ea !important;
+        }
+
+        /* =========================================
+           1. MODO CYBER-BOT (Vibrante, Degradado Synthwave)
+           ========================================= */
+        body.tema-cyber {
+            /* Degradado de fondo evidente (Azul espacial a Morado oscuro) */
+            background: linear-gradient(135deg, #060b19 0%, #1a0b2e 100%) !important; 
+            background-attachment: fixed !important;
+        }
+        body.tema-cyber .content-wrapper,
+        body.tema-cyber .main-footer {
+            background-color: transparent !important;
+            border-top: 1px solid rgba(188, 19, 254, 0.3) !important;
+        }
+        
+        /* Barra superior translúcida con línea morada */
+        body.tema-cyber .main-header.navbar {
+            background-color: rgba(6, 11, 25, 0.9) !important;
+            backdrop-filter: blur(5px);
+            border-bottom: 2px solid #bc13fe !important; 
+            box-shadow: 0 4px 15px rgba(188, 19, 254, 0.15) !important;
+        }
+        
+        body.tema-cyber .main-sidebar {
+            background-color: rgba(3, 5, 10, 0.95) !important;
+            border-right: 1px solid #00f3ff !important;
+        }
+
+        /* Tarjetas: Ahora tienen bordes de color SIEMPRE, no solo al pasar el mouse */
+        body.tema-cyber .card {
+            background-color: rgba(16, 20, 38, 0.6) !important;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(0, 243, 255, 0.4) !important; /* Borde cian constante */
+            border-radius: 8px !important;
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.1) !important;
+            transition: all 0.3s ease;
+        }
+        body.tema-cyber .card:hover {
+            border-color: #00f3ff !important; 
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.4) !important;
+        }
+        
+        body.tema-cyber .card-header { border-bottom: 1px solid rgba(0, 243, 255, 0.2) !important; }
+        body.tema-cyber .card-body.bg-light { background-color: transparent !important; }
+        
+        /* Textos Generales Cyber */
+        body.tema-cyber .text-dark { color: #ffffff !important; }
+        body.tema-cyber .text-primary { color: #00f3ff !important; text-shadow: 0 0 5px rgba(0, 243, 255, 0.4); } 
+        body.tema-cyber .text-warning { color: #bc13fe !important; text-shadow: 0 0 5px rgba(188, 19, 254, 0.4); } 
+        
+        /* Botones Cyber */
+        body.tema-cyber .btn-primary {
+            background-color: transparent !important;
+            border: 1px solid #00f3ff !important;
+            color: #00f3ff !important;
+        }
+        body.tema-cyber .btn-primary:hover {
+            background-color: #00f3ff !important;
+            color: #000000 !important;
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.6);
+        }
+        body.tema-cyber .btn-success {
+            background-color: transparent !important;
+            border: 1px solid #bc13fe !important;
+            color: #bc13fe !important;
+        }
+        body.tema-cyber .btn-success:hover {
+            background-color: #bc13fe !important;
+            color: #ffffff !important;
+            box-shadow: 0 0 15px rgba(188, 19, 254, 0.6);
+        }
+
+        /* Degradado de Leer Más (Cyber) */
+        body.tema-cyber #sombra-historia {
+            background: linear-gradient(to bottom, rgba(16, 20, 38, 0), rgba(16, 20, 38, 1)) !important;
+        }
+
+        body.tema-cyber .callout {
+            background-color: rgba(11, 1, 24, 0.856) !important; /* Mismo fondo que tus tarjetas */
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(0, 243, 255, 0.4) !important; /* Mismo borde cian de tus tarjetas */
+            border-left: 4px solid #bc13fe !important; /* Borde grueso morado para destacar que es un aviso */
+            border-radius: 8px !important;
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.1) !important;
+        }
+        body.tema-cyber .callout h5,
+        body.tema-cyber .callout p {
+            color: #e0eaff !important; /* Mismo color claro de tus otros textos */
+        }
+
+        body.tema-cyber .main-footer {
+            /* Aquí cambias el color. Este es el mismo fondo azul oscuro de tus tarjetas */
+            background-color: rgba(0, 0, 5, 0.767) !important; 
+            backdrop-filter: blur(5px);
+            /* Si quieres cambiar el color de la línea de arriba del footer, edita esto: */
+            border-top: 1px solid #16011f !important; 
+        }
+
+        /* Vista de movil */
+        @media (max-width: 768px) {
+            /* 1. Título del Club: Le damos un ancho máximo para que no empuje el resto */
+            .brand-text {
+                font-size: 0.95rem !important;
+                max-width: 120px; 
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                display: inline-block;
+                vertical-align: middle;
+            }
+
+            /* 2. Recuperamos el HITBOX del menú para que sea fácil de tocar con el pulgar */
+            .navbar-nav .nav-link {
+                padding: 10px 12px !important; /* Espacio táctil más grande */
+                font-size: 1rem !important; /* Recuperamos el tamaño normal de la letra */
+            }
+
+            /* 3. Espacio vertical entre tarjetas */
+            .col-md-7, .col-md-5, .col-12 {
+                margin-bottom: 15px !important;
+            }
+
+            /* 4. Ajuste de imágenes de logros */
+            .card-img-top {
+                height: 180px !important;
+            }
+        }
+
+
+    </style>
+    
+</head>
+<body class="hold-transition sidebar-mini">
+<div class="wrapper">
+
+    <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+            </li>
+        </ul>
+
+        <ul class="navbar-nav ml-auto">
+
+            <ul class="navbar-nav ml-auto align-items-center">
+                <li class="nav-item dropdown mr-2">
+                <a class="nav-link text-primary" data-toggle="dropdown" href="#" title="Cambiar Tema">
+                    <i class="fas fa-palette fa-lg"></i>
+                </a>
+                <div class="dropdown-menu dropdown-menu-right shadow-lg border-0 rounded">
+                    <span class="dropdown-header font-weight-bold">Apariencia visual</span>
+                    <div class="dropdown-divider"></div>
+                    <a href="#" class="dropdown-item d-flex align-items-center" onclick="cambiarTema('classic')">
+                        <i class="fas fa-sun text-warning mr-3"></i> Modo Clásico
+                    </a>
+                    <a href="#" class="dropdown-item d-flex align-items-center" onclick="cambiarTema('cyber')">
+                        <i class="fas fa-robot text-info mr-3"></i> Modo Cyber-Bot
+                    </a>
+                </div>
+            </li>
+            {% if request.user.is_authenticated %}
+            <li class="nav-item dropdown">
+                <a class="nav-link d-flex align-items-center" data-toggle="dropdown" href="#" style="cursor: pointer;">
+                    <i class="fas fa-user-circle fa-lg text-primary"></i> 
+                    <span class="ml-2 font-weight-bold">{{ request.user.first_name|default:request.user.email }}</span>
+                    <i class="fas fa-caret-down ml-2 text-muted"></i>
+                </a>
+                <div class="dropdown-menu dropdown-menu-right">
+                    <form action="{% url 'logout' %}" method="post">
+                        {% csrf_token %}
+                        <button type="submit" class="dropdown-item text-danger">
+                            <i class="fas fa-sign-out-alt mr-2"></i> Cerrar Sesión
+                        </button>
+                    </form>
+                </div>
+            </li>
+            {% else %}
+            <li class="nav-item">
+                <a href="{% url 'login' %}" class="btn btn-outline-primary btn-sm mt-1 mr-2">
+                    Ingresar <i class="fas fa-arrow-right"></i>
+                </a>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+    <aside class="main-sidebar sidebar-dark-primary elevation-4">
+        <a href="/" class="brand-link">
+            <span class="brand-text font-weight-light ml-3">🤖 Club de Robótica</span>
+        </a>
+
+        <div class="sidebar">   
+            <nav class="mt-4">
+                <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+                    
+                    <li class="nav-item">
+                        <a href="{% url 'portal' %}" class="nav-link">
+                            <i class="nav-icon fas fa-university"></i>
+                            <p>Portal del Club</p>
+                        </a>
+                    </li>
+
+                    {% if request.user.is_authenticated %}
+                    
+                        {% if request.user.rol == 'Admin' %}
+
+                        <li class="nav-item">
+                            <a href="{% url 'dashboard' %}" class="nav-link">
+                                <i class="nav-icon fas fa-tachometer-alt"></i>
+                                <p>Panel de Control</p>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="{% url 'crear_usuario_admin' %}" class="nav-link">
+                                <i class="nav-icon fas fa-user-plus"></i>
+                                <p>Crear Nuevo Usuario</p>
+                            </a>
+                        </li>
+                        {% endif %}
+
+
+                        <li class="nav-header">MÓDULOS</li>
+                        <li class="nav-item">
+                            <a href="#" class="nav-link">
+                                <i class="nav-icon fas fa-boxes"></i>
+                                <p>
+                                    Inventario
+                                    <i class="right fas fa-angle-left"></i>
+                                </p>
+                            </a>
+                            <ul class="nav nav-treeview">
+                                <li class="nav-item">
+                                    <a href="{% url 'lista_componentes' %}" class="nav-link">
+                                        <i class="far fa-circle nav-icon"></i>
+                                        <p>Ver Catálogo</p>
+                                    </a>
+                                </li>
+                                {% if request.user.rol == 'Admin' %}
+                                <li class="nav-item">
+                                    <a href="{% url 'registrar_movimiento' %}" class="nav-link">
+                                        <i class="nav-icon fas fa-exchange-alt"></i>
+                                        <p>Registrar Movimiento</p>
+                                    </a>
+                                </li>
+                                {% endif %}
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a href="{% url 'lista_actividades' %}" class="nav-link">
+                                <i class="nav-icon fas fa-calendar-alt"></i>
+                                <p>Cronograma</p>
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+    </aside>
+
+    <div class="content-wrapper">
+        <div class="content-header">
+            <div class="container-fluid">
+                <div class="row mb-2">
+                    <div class="col-sm-6">
+                        <h1 class="m-0">{% block header_title %}Panel Principal{% endblock %}</h1>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="container-fluid">
+                {% block content %}
+                {% endblock %}
+            </div>
+        </div>
+    </div>
+    <footer class="main-footer">
+        <div class="float-right d-none d-sm-block">
+            <a href="{% url 'terminos' %}" class="text-muted mr-2">Términos y Condiciones</a> | 
+            <a href="{% url 'privacidad' %}" class="text-muted ml-2">Política de Privacidad</a>
+        </div>
+
+
+        <strong>© 2026 Club de Robótica ANAI.</strong> Todos los derechos reservados.<br>
+        <span class="text-muted text-sm">Uso interno exclusivo del Club de Robótica.</span>
+    </footer>
+</div>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
+
+<script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('/sw.js').then(function(registration) {
+          console.log('ServiceWorker registrado con éxito con el alcance: ', registration.scope);
+        }, function(err) {
+          console.log('Fallo en el registro del ServiceWorker: ', err);
+        });
+      });
+    }
+</script>
+
+<script>
+function togglePassword(inputId, iconId) {
+    const passwordInput = document.getElementById(inputId);
+    const icon = document.getElementById(iconId);
+    
+    if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        icon.classList.remove("fa-eye");
+        icon.classList.add("fa-eye-slash");
+    } else {
+        passwordInput.type = "password";
+        icon.classList.remove("fa-eye-slash");
+        icon.classList.add("fa-eye");
+    }
+}
+</script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const temaGuardado = localStorage.getItem('temaClubRobotica') || 'classic';
+        cambiarTema(temaGuardado);
+    });
+
+    function cambiarTema(tema) {
+        const body = document.body;
+        const navbar = document.querySelector('.main-header.navbar');
+
+        // Limpiamos
+        body.classList.remove('dark-mode', 'tema-cyber');
+        navbar.classList.remove('navbar-white', 'navbar-light', 'navbar-dark', 'bg-dark', 'bg-primary');
+
+        // Aplicamos
+        if (tema === 'cyber') {
+            body.classList.add('dark-mode', 'tema-cyber'); // Usamos dark-mode como base para los textos
+            navbar.classList.add('navbar-dark'); 
+        } else {
+            navbar.classList.add('navbar-white', 'navbar-light');
+        }
+
+        // Guardamos
+        localStorage.setItem('temaClubRobotica', tema);
+    }
+</script>
+
+
+{% block extra_js %}{% endblock %}
+
+
+</body>
+</html>

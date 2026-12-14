@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block header_title %}Añadir Nuevo Logro{% endblock %}
+
+{% block content %}
+<link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-bs4.min.css" rel="stylesheet">
+
+<div class="row">
+    <div class="col-md-10 mx-auto">
+        <div class="card card-primary card-outline shadow">
+            <div class="card-header">
+                <h3 class="card-title"><i class="fas fa-trophy text-warning mr-2"></i> Redactar Logro del Club</h3>
+            </div>
+            
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="card-body">
+                    <div class="form-group">
+                        <label class="font-weight-bold">Título del Logro</label>
+                        {{ form.titulo }}
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="font-weight-bold">Historia y Detalles</label>
+                        <p class="text-muted text-sm mb-1">Escribe la historia de este logro. Puedes agregar negritas, viñetas e imágenes.</p>
+                        {{ form.contenido }}
+                    </div>
+
+                    <div class="form-group border p-3 bg-light rounded">
+                        <label class="font-weight-bold">Foto de Portada (Opcional)</label><br>
+                        <small class="text-muted mb-2 d-block">Esta será la imagen principal que se verá en la tarjeta del portal.</small>
+                        {{ form.imagen_portada }}
+                    </div>
+                </div>
+                
+                <div class="card-footer bg-white text-right">
+                    <a href="{% url 'portal' %}" class="btn btn-secondary mr-2">Cancelar</a>
+                    <button type="submit" class="btn btn-success"><i class="fas fa-save mr-1"></i> Publicar Logro</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-bs4.min.js"></script>
+<script>
+    $(document).ready(function() {
+        $('#summernote').summernote({
+            height: 300,
+            placeholder: 'Empieza a redactar la historia del logro aquí...',
+            toolbar: [
+                ['style', ['style']],
+                ['font', ['bold', 'italic', 'underline', 'clear']],
+                ['color', ['color']],
+                ['para', ['ul', 'ol', 'paragraph']],
+                ['insert', ['link', 'picture', 'video']],
+                ['view', ['fullscreen', 'help']]
+            ]
+        });
+    });
+</script>
+{% endblock %}

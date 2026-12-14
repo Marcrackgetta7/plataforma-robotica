@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6">
+        <div class="card card-warning card-outline">
+            <div class="card-header text-center">
+                <h3><i class="fas fa-shield-alt text-warning"></i> Configuración de Seguridad</h3>
+                <p class="text-muted mb-0">Por seguridad, debes cambiar tu contraseña temporal y aceptar las políticas del club para continuar.</p>
+            </div>
+            <form method="post">
+                {% csrf_token %}
+                <div class="card-body">
+                    
+                    <div class="form-group">
+                        <label>Nueva Contraseña</label>
+                        <div class="input-group">
+                            <input type="password" name="nueva_password" id="nueva_password" class="form-control" placeholder="Mínimo 8 caracteres, Mayúscula, Número y Símbolo">
+                            <div class="input-group-append">
+                                <div class="input-group-text" style="cursor: pointer;" onclick="togglePassword('nueva_password', 'eye-1')">
+                                    <span class="fas fa-eye" id="eye-1"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <small class="text-danger">{{ form.nueva_password.errors }}</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Confirmar Contraseña</label>
+                        <div class="input-group">
+                            <input type="password" name="confirmar_password" id="confirmar_password" class="form-control" placeholder="Repite tu nueva contraseña">
+                            <div class="input-group-append">
+                                <div class="input-group-text" style="cursor: pointer;" onclick="togglePassword('confirmar_password', 'eye-2')">
+                                    <span class="fas fa-eye" id="eye-2"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <small class="text-danger">{{ form.confirmar_password.errors }}</small>
+                    </div>
+                    <hr>
+                    <div class="custom-control custom-checkbox mt-3">
+                        {{ form.acepta_terminos }}
+                        <label class="custom-control-label" for="{{ form.acepta_terminos.id_for_label }}">
+                            Acepto los <a href="{% url 'terminos' %}" target="_blank">Términos y Condiciones</a>
+                        </label>
+                    </div>
+                    <div class="custom-control custom-checkbox mt-2">
+                        {{ form.acepta_privacidad }}
+                        <label class="custom-control-label" for="{{ form.acepta_privacidad.id_for_label }}">
+                            Acepto la <a href="{% url 'privacidad' %}" target="_blank">Política de Privacidad</a>
+                        </label>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button type="submit" class="btn btn-warning btn-block font-weight-bold">Guardar y Entrar al Sistema</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Club de Robótica | Iniciar Sesión</title>
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
+
+  <style>
+      /* 1. HACEMOS LA CAJA DE LOGIN MÁS ANCHA SOLO EN PC */
+      @media (min-width: 769px) {
+          .login-box {
+              width: 450px !important; 
+          }
+      }
+
+      /* 2. CENTRAR EL LOGO */
+      .login-logo {
+          text-align: center;
+      }
+
+      /* 3. CONTENEDOR DEL TÍTULO */
+      .titulo-club {
+          position: relative;
+          display: inline-block;
+      }
+
+      /* 4. SPLASH BASE */
+      .minecraft-splash {
+          position: absolute;
+          color: #007bff;
+          background-color: #ffffff;
+          font-size: 0.8rem;
+          font-weight: bold;
+          padding: 3px 9px;
+          border-radius: 20px;
+          border: 1px solid rgba(0, 123, 255, 0.2);
+          box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+          white-space: nowrap;
+          z-index: 100;
+          pointer-events: none;
+          animation: flotar 1.5s infinite alternate ease-in-out;
+      }
+
+      /* POSICIONES */
+      .minecraft-splash.top-left {
+          top: -16px;
+          left: -58px;
+          transform: rotate(-10deg);
+      }
+
+      .minecraft-splash.top-right {
+          top: -16px;
+          right: -58px;
+          transform: rotate(10deg);
+      }
+
+      .minecraft-splash.bottom-left {
+          bottom: -12px;
+          left: -58px;
+          transform: rotate(8deg);
+      }
+
+      .minecraft-splash.bottom-right {
+          bottom: -12px;
+          right: -58px;
+          transform: rotate(-8deg);
+      }
+
+      @keyframes flotar {
+          from { transform: translateY(0px) scale(1); }
+          to   { transform: translateY(-4px) scale(1.05); }
+      }
+
+      /* 5. AJUSTES PARA MÓVIL */
+      @media (max-width: 768px) {
+          .minecraft-splash.top-left,
+          .minecraft-splash.top-right {
+              top: -12px;
+          }
+
+          .minecraft-splash.bottom-left,
+          .minecraft-splash.bottom-right {
+              bottom: -10px;
+          }
+
+          .minecraft-splash.top-left,
+          .minecraft-splash.bottom-left {
+              left: -30px;
+          }
+
+          .minecraft-splash.top-right,
+          .minecraft-splash.bottom-right {
+              right: -30px;
+          }
+
+          .minecraft-splash {
+              font-size: 0.72rem;
+              padding: 2px 7px;
+          }
+      }
+  </style>
+</head>
+
+<body class="hold-transition login-page">
+<div class="login-box">
+  
+  <div class="login-logo">
+    <span class="titulo-club">
+      <a href="#"><b>Club</b>Robótica</a>
+      <span id="splash-text" class="minecraft-splash"></span>
+    </span>
+  </div>
+  
+  <div class="card">
+    <div class="card-body login-card-body">
+      <p class="login-box-msg">Inicia sesión para comenzar</p>
+
+      {% if form.errors %}
+        <div class="alert alert-danger text-center py-1">Credenciales incorrectas.</div>
+      {% endif %}
+
+      <form action="" method="post">
+        {% csrf_token %}
+        <div class="input-group mb-3">
+          <input type="email" name="username" class="form-control" placeholder="Correo electrónico" required autofocus>
+          <div class="input-group-append">
+            <div class="input-group-text">
+              <span class="fas fa-envelope"></span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="input-group mb-3">
+          <input type="password" name="password" id="id_password" class="form-control" placeholder="Contraseña" required>
+          <div class="input-group-append">
+            <div class="input-group-text bg-white" style="cursor: pointer;" onclick="togglePassword('id_password', 'icon_password')">
+              <span class="fas fa-eye" id="icon_password" title="Ver contraseña"></span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="row">
+          <div class="col-12">
+            <button type="submit" class="btn btn-primary btn-block">Ingresar</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  function togglePassword(inputId, iconId) {
+      const input = document.getElementById(inputId);
+      const icon = document.getElementById(iconId);
+      
+      if (input.type === "password") {
+          input.type = "text";
+          icon.classList.remove("fa-eye");
+          icon.classList.add("fa-eye-slash"); 
+      } else {
+          input.type = "password";
+          icon.classList.remove("fa-eye-slash");
+          icon.classList.add("fa-eye"); 
+      }
+  }
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    const frasesSplash = [
+        "¡Baterías no incluidas!",
+        "¡100% libre de bugs!",
+        "¿Lo apagaste y encendiste?",
+        "¡Cuidado con los cables!",
+        "¡Apretando tuercas...!",
+        "Also try Terraria!",
+        "Hello, World!",
+        "Skynet cargando...",
+        "Ensamblaje listo.",
+        "Hecho con código y café."
+    ];
+
+    const posiciones = ["top-left", "top-right", "bottom-left", "bottom-right"];
+
+    const splash = document.getElementById("splash-text");
+    const contenedor = document.querySelector(".titulo-club");
+
+    // Texto aleatorio
+    splash.innerText = frasesSplash[Math.floor(Math.random() * frasesSplash.length)];
+
+    // Posición base aleatoria
+    splash.classList.add(posiciones[Math.floor(Math.random() * posiciones.length)]);
+
+    // Ángulo aleatorio (-15 a 15 grados)
+    let angulo = Math.random() * 30 - 15;
+
+    // Variables de movimiento
+    let x = 0;
+    let y = 0;
+
+    // Velocidad aleatoria
+    let dx = (Math.random() * 0.6) + 0.3;
+    let dy = (Math.random() * 0.6) + 0.3;
+
+    function animar() {
+        const contRect = contenedor.getBoundingClientRect();
+        const splashRect = splash.getBoundingClientRect();
+
+        // Rebote horizontal
+        if (splashRect.left <= contRect.left || splashRect.right >= contRect.right) {
+            dx *= -1;
+        }
+
+        // Rebote vertical
+        if (splashRect.top <= contRect.top || splashRect.bottom >= contRect.bottom) {
+            dy *= -1;
+        }
+
+        x += dx;
+        y += dy;
+
+        splash.style.transform = `
+            translate(${x}px, ${y}px)
+            rotate(${angulo}deg)
+            scale(${1 + Math.sin(Date.now() * 0.005) * 0.05})
+        `;
+
+        requestAnimationFrame(animar);
+    }
+
+    animar();
+});
+</script>
+
+</body>
+</html>
